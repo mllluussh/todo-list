@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#eaf8f4">
+  <title>My To-Do List</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <div>
+        <p class="eyebrow">MY PRODUCTIVITY</p>
+        <h1>Мои задачи<span>.</span></h1>
+        <p class="subtitle">Планируй день спокойно и выполняй важное.</p>
+      </div>
+      <div class="date" id="today"></div>
+    </header>
+
+    <section class="stats" aria-label="Статистика задач">
+      <article class="stat-card">
+        <div class="stat-top"><span>Today</span><span class="stat-icon">☀</span></div>
+        <strong id="todayCount">0</strong>
+        <p>Задач на сегодня</p>
+      </article>
+      <article class="stat-card completed-card">
+        <div class="stat-top"><span>Completed</span><span class="stat-icon">✓</span></div>
+        <strong id="completedCount">0</strong>
+        <p>Выполнено сегодня</p>
+      </article>
+    </section>
+
+    <section class="add-panel">
+      <div class="section-title">
+        <div><p class="eyebrow">MAKE IT HAPPEN</p><h2>Добавить задачу</h2></div>
+        <span class="title-mark">＋</span>
+      </div>
+      <form id="taskForm" class="add-form">
+        <label class="visually-hidden" for="taskInput">Новая задача</label>
+        <input id="taskInput" type="text" placeholder="Например, повторить английские слова..." maxlength="100" required>
+        <button class="primary-button" type="submit">Добавить <span>＋</span></button>
+      </form>
+      <div class="api-panel">
+        <div class="api-copy">
+          <span class="api-badge"><span class="pulse"></span> LIVE API</span>
+          <h3>Полезная задача на день</h3>
+          <p>Получи случайную идею с сервера и добавь её в свой список.</p>
+        </div>
+        <button id="apiButton" class="api-button" type="button"><span aria-hidden="true">✦</span> Получить задачу</button>
+      </div>
+      <p id="status" class="status" aria-live="polite">Задачи сохраняются в этом браузере. Полезные идеи загружаются с сервера.</p>
+    </section>
+
+    <section class="list-panel">
+      <div class="list-heading">
+        <div><p class="eyebrow">YOUR TASKS</p><h2>Список задач</h2></div>
+        <p class="counter"><strong id="remainingCount">0</strong><span> осталось</span></p>
+      </div>
+      <nav class="filters" aria-label="Фильтр задач">
+        <button class="filter active" data-filter="all" type="button">Все</button>
+        <button class="filter" data-filter="active" type="button">Активные</button>
+        <button class="filter" data-filter="completed" type="button">Выполненные</button>
+      </nav>
+      <ul id="taskList" class="task-list"></ul>
+      <p id="emptyMessage" class="empty-message">Пока задач нет. Добавь первую задачу!</p>
+    </section>
+    <footer>Сделано с помощью HTML, CSS, JavaScript и API</footer>
+  </main>
+</body>
+</html>
